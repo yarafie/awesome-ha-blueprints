@@ -18,7 +18,7 @@
     "js-yaml": "^5.6.1",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
-    "turbo": "^2.11.14"
+    "turbo": "^2.11.17"
   },
   "dependencies": {
     "gray-matter": "^4.0.3"
