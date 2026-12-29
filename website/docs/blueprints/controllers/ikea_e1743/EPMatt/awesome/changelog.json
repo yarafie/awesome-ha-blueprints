@@ -268,5 +268,15 @@
         "breaking": false
       }
     ]
+  },
+  {
+    "date": "2026.12.29",
+    "changes": [
+      {
+        "author": "@BoGu5",
+        "description": "[Bug Fix] A new button press now interrupts an action that is still running, releasing a long press always runs the release action of the button that was held, and the release is no longer missed when the long press action takes longer than the Long Press delay. ([@BoGu5](https://github.com/BoGu5))",
+        "breaking": false
+      }
+    ]
   }
 ]
