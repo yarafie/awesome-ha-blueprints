@@ -4,7 +4,7 @@ blueprint:
   description: |
     # Controller - IKEA E1743 TRÅDFRI On/Off Switch & Dimmer
 
-    ℹ️ Version 2026.12.29
+    ℹ️ Version 2026.12.31
 
     Controller automation for executing any kind of action triggered by the provided IKEA E1743 TRÅDFRI On/Off Switch & Dimmer.
     Allows to optionally loop an action on a button long press.
@@ -13,16 +13,16 @@ blueprint:
 
     Automations created with this blueprint can be connected with one or more [Hooks](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/hooks) supported by this controller.
     Hooks allow to easily create controller-based automations for interacting with lights, covers, media players, and potentially more.
-    See the list of [Hooks available for this controller](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e1743/EPMatt/awesome/2026.12.29#available-hooks) for additional details.
+    See the list of [Hooks available for this controller](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e1743/EPMatt/awesome/2026.12.31#available-hooks) for additional details.
 
     ## More Info
 
-    📝 [Changelog](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e1743/EPMatt/awesome/2026.12.29#changelog)
+    📝 [Changelog](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e1743/EPMatt/awesome/2026.12.31#changelog)
     📕 Full documentation regarding this blueprint is available [here](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e1743).
 
     🚀 This blueprint is part of the **[Awesome HA Blueprints](https://yarafie.github.io/awesome-ha-blueprints) project**. Please consider **[leaving a star on GitHub](https://github.com/yarafie/awesome-ha-blueprints)**! 🌟
 
-  source_url: https://github.com/yarafie/awesome-ha-blueprints/blob/main/website/docs/blueprints/controllers/ikea_e1743/EPMatt/awesome/2026.12.29/ikea_e1743.yaml
+  source_url: https://github.com/yarafie/awesome-ha-blueprints/blob/main/website/docs/blueprints/controllers/ikea_e1743/EPMatt/awesome/2026.12.31/ikea_e1743.yaml
   domain: automation
   homeassistant:
     min_version: 2024.10.0
@@ -308,28 +308,28 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1002'
+      event: 1002
   - trigger: event
     id: dcz-button-up-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1001'
+      event: 1001
   - trigger: event
     id: dcz-button-down-short
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2002'
+      event: 2002
   - trigger: event
     id: dcz-button-down-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2001'
+      event: 2001
 #
 # Conditions Block
 conditions:
@@ -400,7 +400,7 @@ actions:
                             event_type: deconz_event
                             event_data:
                               device_id: !input controller_device
-                              event: '1002'
+                              event: 1002
                         timeout:
                           milliseconds: '{{ helper_double_press_delay }}'
                         continue_on_timeout: true
@@ -480,7 +480,7 @@ actions:
                             event_type: deconz_event
                             event_data:
                               device_id: !input controller_device
-                              event: '2002'
+                              event: 2002
                         timeout:
                           milliseconds: '{{ helper_double_press_delay }}'
                         continue_on_timeout: true
@@ -586,7 +586,7 @@ actions:
                               event_type: deconz_event
                               event_data:
                                 device_id: !input controller_device
-                                event: '1003'
+                                event: 1003
                             # the Long Press Actions are done and the button is still held
                             - trigger: event
                               id: step-done
@@ -642,7 +642,7 @@ actions:
                 event_type: deconz_event
                 event_data:
                   device_id: !input controller_device
-                  event: '1003'
+                  event: 1003
             timeout:
               minutes: 1
             continue_on_timeout: false
@@ -720,7 +720,7 @@ actions:
                               event_type: deconz_event
                               event_data:
                                 device_id: !input controller_device
-                                event: '2003'
+                                event: 2003
                             # the Long Press Actions are done and the button is still held
                             - trigger: event
                               id: step-done
@@ -776,7 +776,7 @@ actions:
                 event_type: deconz_event
                 event_data:
                   device_id: !input controller_device
-                  event: '2003'
+                  event: 2003
             timeout:
               minutes: 1
             continue_on_timeout: false
