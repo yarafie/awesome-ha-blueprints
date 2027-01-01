@@ -188,5 +188,15 @@
         "breaking": false
       }
     ]
+  },
+  {
+    "date": "2027.01.01",
+    "changes": [
+      {
+        "author": "@yarafie",
+        "description": "[Bug Fix] Preserve the 2026.03.29 ZHA long-press/release behavior while retaining all deCONZ integer event fixes from [@iliaschat](https://github.com/iliaschat), including the nested release trigger. See [#852](https://github.com/yarafie/awesome-ha-blueprints/issues/852) and [#863](https://github.com/yarafie/awesome-ha-blueprints/pull/863).",
+        "breaking": false
+      }
+    ]
   }
 ]
