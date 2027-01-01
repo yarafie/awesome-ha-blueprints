@@ -728,14 +728,14 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2001'
+      event: 2001
   - trigger: event
     id: dcz-button-up-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2002'
+      event: 2002
   # Down Button
   - trigger: event
     id: dcz-button-down-short
@@ -743,14 +743,14 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '3001'
+      event: 3001
   - trigger: event
     id: dcz-button-down-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '3002'
+      event: 3002
   # Right Button
   - trigger: event
     id: dcz-button-right-short
@@ -758,7 +758,7 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '5002'
+      event: 5002
   # Left Button
   - trigger: event
     id: dcz-button-left-short
@@ -766,7 +766,7 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '4002'
+      event: 4002
   # Center Button
   - trigger: event
     id: dcz-button-center-short
@@ -774,7 +774,7 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1002'
+      event: 1002
   # Dots1 Button
   - trigger: event
     id: dcz-button-dots1-initial
@@ -782,35 +782,35 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '6001'
+      event: 6001
   - trigger: event
     id: dcz-button-dots1-short
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '6003'
+      event: 6003
   - trigger: event
     id: dcz-button-dots1-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '6002'
+      event: 6002
   - trigger: event
     id: dcz-button-dots1-release
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '6004'
+      event: 6004
   - trigger: event
     id: dcz-button-dots1-double
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '6006'
+      event: 6006
   # Dots1 Button
   - trigger: event
     id: dcz-button-dots2-initial
@@ -818,35 +818,35 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '7001'
+      event: 7001
   - trigger: event
     id: dcz-button-dots2-short
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '7003'
+      event: 7003
   - trigger: event
     id: dcz-button-dots2-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '7002'
+      event: 7002
   - trigger: event
     id: dcz-button-dots2-release
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '7004'
+      event: 7004
   - trigger: event
     id: dcz-button-dots2-double
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '7006'
+      event: 7006
 #
 # Conditions Block
 conditions:
@@ -1172,7 +1172,7 @@ actions:
                                               event_type: deconz_event
                                               event_data:
                                                 device_id: !input controller_device
-                                                event: '6004'
+                                                event: 6004
                                           timeout:
                                             milliseconds: !input helper_long_press_delay
                                           continue_on_timeout: true
@@ -1316,7 +1316,7 @@ actions:
                                               event_type: deconz_event
                                               event_data:
                                                 device_id: !input controller_device
-                                                event: '7004'
+                                                event: 7004
                                           timeout:
                                             milliseconds: !input helper_long_press_delay
                                           continue_on_timeout: true
