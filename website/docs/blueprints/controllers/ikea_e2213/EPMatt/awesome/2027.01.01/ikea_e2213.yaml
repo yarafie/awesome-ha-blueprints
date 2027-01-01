@@ -4,7 +4,7 @@ blueprint:
   description: |
     # Controller - IKEA E2213 SOMRIG shortcut button
 
-    ℹ️ Version 2025.05.08
+    ℹ️ Version 2027.01.01
 
     Controller automation for executing any kind of action triggered by the provided IKEA E2213 SOMRIG shortcut button.
     Allows to optionally loop an action on a button long press.
@@ -13,18 +13,18 @@ blueprint:
 
     Automations created with this blueprint can be connected with one or more [Hooks](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/hooks) supported by this controller.
     Hooks allow to easily create controller-based automations for interacting with lights, covers, media players, and potentially more.
-    See the list of [Hooks available for this controller](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e2213/EPMatt/awesome/2025.05.08#available-hooks) for additional details.
+    See the list of [Hooks available for this controller](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e2213/EPMatt/awesome/2027.01.01#available-hooks) for additional details.
 
     A small note, avoid using both custom actions and Hooks in the same blueprint, otherwise strange things may occur.
 
     ## More Info
 
-    📝 [Changelog](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e2213/EPMatt/awesome/2025.05.08#changelog)
+    📝 [Changelog](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e2213/EPMatt/awesome/2027.01.01#changelog)
     📕 Full documentation regarding this blueprint is available [here](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e2213).
 
     🚀 This blueprint is part of the **[Awesome HA Blueprints](https://yarafie.github.io/awesome-ha-blueprints) project**. Please consider **[leaving a star on GitHub](https://github.com/yarafie/awesome-ha-blueprints)**! 🌟
 
-  source_url: https://github.com/yarafie/awesome-ha-blueprints/blob/main/website/docs/blueprints/controllers/ikea_e2213/EPMatt/awesome/2025.05.08/ikea_e2213.yaml
+  source_url: https://github.com/yarafie/awesome-ha-blueprints/blob/main/website/docs/blueprints/controllers/ikea_e2213/EPMatt/awesome/2027.01.01/ikea_e2213.yaml
   domain: automation
   homeassistant:
     min_version: 2024.10.0
@@ -341,56 +341,56 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1002'
+      event: 1002
   - trigger: event
     id: dcz-button-dots1-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1001'
+      event: 1001
   - trigger: event
     id: dcz-button-dots1-release
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1003'
+      event: 1003
   - trigger: event
     id: dcz-button-dots1-double
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1004'
+      event: 1004
   - trigger: event
     id: dcz-button-dots2-short
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2002'
+      event: 2002
   - trigger: event
     id: dcz-button-dots2-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2001'
+      event: 2001
   - trigger: event
     id: dcz-button-dots2-release
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2003'
+      event: 2003
   - trigger: event
     id: dcz-button-dots2-double
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2004'
+      event: 2004
 #
 # Conditions Block
 conditions:
@@ -485,7 +485,7 @@ actions:
                                               event_type: deconz_event
                                               event_data:
                                                 device_id: !input controller_device
-                                                event: '1004'
+                                                event: 1004
                                           timeout:
                                             milliseconds: !input helper_long_press_delay
                                           continue_on_timeout: true
@@ -612,7 +612,7 @@ actions:
                                               event_type: deconz_event
                                               event_data:
                                                 device_id: !input controller_device
-                                                event: '2004'
+                                                event: 2004
                                           timeout:
                                             milliseconds: !input helper_long_press_delay
                                           continue_on_timeout: true
