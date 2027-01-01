@@ -153,5 +153,15 @@
         "breaking": false
       }
     ]
+  },
+  {
+    "date": "2027.01.01",
+    "changes": [
+      {
+        "author": "@yarafie",
+        "description": "[Bug Fix] (deCONZ) Match numeric event_data.event values as integers instead of quoted strings in the zhae2002 variant. Preserve the existing ZHA and Zigbee2MQTT behavior. Thanks [@iliaschat](https://github.com/iliaschat) for reporting the issue in [#852](https://github.com/yarafie/awesome-ha-blueprints/issues/852).",
+        "breaking": false
+      }
+    ]
   }
 ]
