@@ -178,15 +178,5 @@
         "breaking": false
       }
     ]
-  },
-  {
-    "date": "2026.12.31",
-    "changes": [
-      {
-        "author": "@iliaschat",
-        "description": "[Bug Fix] Changed deCONZ trigger event_data.event values from quoted strings to unquoted numbers. ([@iliaschat](https://github.com/iliaschat))",
-        "breaking": true
-      }
-    ]
   }
 ]
