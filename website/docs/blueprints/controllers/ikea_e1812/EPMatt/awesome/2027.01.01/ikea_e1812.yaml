@@ -221,25 +221,25 @@ triggers:
     event_type: deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1002'
+      event: 1002
   - trigger: event
     id: dcz-button-long
     event_type: deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1001'
+      event: 1001
   - trigger: event
     id: dcz-button-release
     event_type: deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1003'
+      event: 1003
   - trigger: event
     id: dcz-button-double
     event_type: deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1004'
+      event: 1004
 #
 # Conditions Block
 conditions:
@@ -334,7 +334,7 @@ actions:
                                               event_type: deconz_event
                                               event_data:
                                                 device_id: !input controller_device
-                                                event: '1003'
+                                                event: 1003
                                           timeout:
                                             milliseconds: !input helper_long_press_delay
                                           continue_on_timeout: true
