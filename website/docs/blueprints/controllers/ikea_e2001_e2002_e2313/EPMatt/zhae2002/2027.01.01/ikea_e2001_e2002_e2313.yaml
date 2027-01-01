@@ -614,21 +614,21 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1002'
+      event: 1002
   - trigger: event
     id: dcz-button-up-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1001'
+      event: 1001
   - trigger: event
     id: dcz-button-up-release
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1003'
+      event: 1003
   # Down Button
   - trigger: event
     id: dcz-button-down-short
@@ -636,21 +636,21 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2002'
+      event: 2002
   - trigger: event
     id: dcz-button-down-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2001'
+      event: 2001
   - trigger: event
     id: dcz-button-down-release
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2003'
+      event: 2003
   # Right Button
   - trigger: event
     id: dcz-button-right-short
@@ -658,21 +658,21 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '4002'
+      event: 4002
   - trigger: event
     id: dcz-button-right-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '4001'
+      event: 4001
   - trigger: event
     id: dcz-button-right-release
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '4003'
+      event: 4003
   # Left Button
   - trigger: event
     id: dcz-button-left-short
@@ -680,21 +680,21 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '3002'
+      event: 3002
   - trigger: event
     id: dcz-button-left-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '3001'
+      event: 3001
   - trigger: event
     id: dcz-button-left-release
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '3003'
+      event: 3003
 #
 # Conditions Block
 conditions:
