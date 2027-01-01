@@ -13,12 +13,12 @@
   },
   "packageManager": "pnpm@10.26.0",
   "devDependencies": {
-    "ajv": "^8.20.0",
+    "ajv": "^8.21.0",
     "husky": "^9.1.7",
-    "js-yaml": "^5.6.1",
+    "js-yaml": "^5.6.2",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
-    "turbo": "^2.11.17"
+    "turbo": "^2.11.18"
   },
   "dependencies": {
     "gray-matter": "^4.0.3"
