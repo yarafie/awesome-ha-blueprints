@@ -4,7 +4,7 @@ blueprint:
   description: |
     # Controller - IKEA E2001/E2002 STYRBAR Remote control
 
-    ℹ️ Version 2026.06.04
+    ℹ️ Version 2027.01.01
 
     Controller automation for executing any kind of action triggered by the provided IKEA E2001/E2002 STYRBAR Remote control.
     Allows to optionally loop an action on a button long press.
@@ -13,16 +13,16 @@ blueprint:
 
     Automations created with this blueprint can be connected with one or more [Hooks](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/hooks) supported by this controller.
     Hooks allow to easily create controller-based automations for interacting with lights, covers, media players, and potentially more.
-    See the list of [Hooks available for this controller](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e2001_e2002/EPMatt/awesome/2026.06.04#available-hooks) for additional details.
+    See the list of [Hooks available for this controller](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e2001_e2002/EPMatt/awesome/2027.01.01#available-hooks) for additional details.
 
     ## More Info
 
-    📝 [Changelog](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e2001_e2002/EPMatt/awesome/2026.06.04#changelog)
+    📝 [Changelog](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e2001_e2002/EPMatt/awesome/2027.01.01#changelog)
     📕 Full documentation regarding this blueprint is available [here](https://yarafie.github.io/awesome-ha-blueprints/docs/blueprints/controllers/ikea_e2001_e2002).
 
     🚀 This blueprint is part of the **[Awesome HA Blueprints](https://yarafie.github.io/awesome-ha-blueprints) project**. Please consider **[leaving a star on GitHub](https://github.com/yarafie/awesome-ha-blueprints)**! 🌟
 
-  source_url: https://github.com/yarafie/awesome-ha-blueprints/blob/main/website/docs/blueprints/controllers/ikea_e2001_e2002/EPMatt/awesome/2026.06.04/ikea_e2001_e2002.yaml
+  source_url: https://github.com/yarafie/awesome-ha-blueprints/blob/main/website/docs/blueprints/controllers/ikea_e2001_e2002/EPMatt/awesome/2027.01.01/ikea_e2001_e2002.yaml
   domain: automation
   homeassistant:
     min_version: 2024.10.0
@@ -611,21 +611,21 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1002'
+      event: 1002
   - trigger: event
     id: dcz-button-up-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1001'
+      event: 1001
   - trigger: event
     id: dcz-button-up-release
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '1003'
+      event: 1003
   # Down Button
   - trigger: event
     id: dcz-button-down-short
@@ -633,21 +633,21 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2002'
+      event: 2002
   - trigger: event
     id: dcz-button-down-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2001'
+      event: 2001
   - trigger: event
     id: dcz-button-down-release
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '2003'
+      event: 2003
   # Right Button
   - trigger: event
     id: dcz-button-right-short
@@ -655,21 +655,21 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '4002'
+      event: 4002
   - trigger: event
     id: dcz-button-right-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '4001'
+      event: 4001
   - trigger: event
     id: dcz-button-right-release
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '4003'
+      event: 4003
   # Left Button
   - trigger: event
     id: dcz-button-left-short
@@ -677,21 +677,21 @@ triggers:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '3002'
+      event: 3002
   - trigger: event
     id: dcz-button-left-long
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '3001'
+      event: 3001
   - trigger: event
     id: dcz-button-left-release
     event_type:
       - deconz_event
     event_data:
       device_id: !input controller_device
-      event: '3003'
+      event: 3003
 #
 # Conditions Block
 conditions:
