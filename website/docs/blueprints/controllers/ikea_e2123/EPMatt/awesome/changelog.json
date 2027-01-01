@@ -18,5 +18,15 @@
         "breaking": false
       }
     ]
+  },
+  {
+    "date": "2027.01.01",
+    "changes": [
+      {
+        "author": "@yarafie",
+        "description": "[Bug Fix] Changed deCONZ trigger `event_data.event` values from quoted strings to integers, including the nested release triggers. Thanks [@iliaschat](https://github.com/iliaschat) for reporting the issue ([#852](https://github.com/yarafie/awesome-ha-blueprints/issues/852)).",
+        "breaking": false
+      }
+    ]
   }
 ]
