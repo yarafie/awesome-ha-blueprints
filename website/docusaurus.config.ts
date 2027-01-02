@@ -14,8 +14,18 @@ import blueprintImagesPlugin from './src/plugins/blueprint-images-plugin/bluepri
 function webpackConfigPlugin() {
   return {
     name: 'webpack-config-plugin',
-    configureWebpack() {
+    configureWebpack(config, isServer) {
       return {
+        // Docusaurus disables duplicate chunk merging by default.
+        // Enable it for production client builds to prevent redundant
+        // JavaScript assets and excessive build memory consumption.
+        ...(!isServer && config.mode === 'production'
+          ? {
+              optimization: {
+                mergeDuplicateChunks: true,
+              },
+            }
+          : {}),
         resolve: {
           alias: {
             '@blueprints': path.resolve(__dirname, 'docs/blueprints'),
