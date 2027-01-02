@@ -19,14 +19,17 @@
  * ────────────────────────────────────────────────────────────────
  */
 import Link from '@docusaurus/Link'
+import { useLocation } from '@docusaurus/router'
+import useBaseUrl from '@docusaurus/useBaseUrl'
+import {
+  hasBlueprintYaml,
+  loadReleaseVersions,
+  resolveReleaseVersion,
+} from '@src/utils/blueprintVersion'
 import { useEffect, useState } from 'react'
 import { getBlueprintDownloads } from '@src/services/supabase/librarySupabase'
 
-import {
-  changelogsContext,
-  blueprintsContext,
-  jsonContext,
-} from '@src/utils/libraryContexts'
+import { changelogsContext, jsonContext } from '@src/utils/libraryContexts'
 
 import Select from 'react-select'
 import type { StylesConfig } from 'react-select'
@@ -269,63 +272,6 @@ function loadControllerImageSrc(category: string, id: string): string | null {
     return null
   }
 }
-/**
- * Validate that a physical YAML exists for this version
- */
-function hasBlueprintYaml(
-  category: string,
-  id: string,
-  library: string,
-  release: string,
-  version: string,
-): boolean {
-  try {
-    blueprintsContext(
-      `./${category}/${id}/${library}/${release}/${version}/${id}.yaml`,
-    )
-    return true
-  } catch {
-    return false
-  }
-}
-/**
- * Loads and extracts versions from changelog.json (release-level),
- * filtered to versions that have a physical YAML.
- */
-function loadReleaseVersions(
-  category: string,
-  id: string,
-  library: string,
-  release: string,
-): { versions: string[]; latestVersion: string } | null {
-  try {
-    const parsed = changelogsContext(
-      `./${category}/${id}/${library}/${release}/changelog.json`,
-    ) as unknown as ChangelogEntry[]
-    if (!parsed || parsed.length === 0) {
-      return null
-    }
-    const versions = parsed
-      .map((entry) => entry.date)
-      .filter((v) => hasBlueprintYaml(category, id, library, release, v))
-      .sort((a, b) => b.localeCompare(a))
-    if (versions.length === 0) return null
-    // "latest" is decided once, by the generator (newest active version).
-    const preferred = loadReleaseMetadata(
-      category,
-      id,
-      library,
-      release,
-    )?.latest_version
-    return {
-      versions,
-      latestVersion:
-        preferred && versions.includes(preferred) ? preferred : versions[0],
-    }
-  } catch {
-    return null
-  }
-}
 function loadVersionStatuses(
   category: string,
   id: string,
@@ -400,6 +346,10 @@ function BlueprintImportCard({
   library,
   release,
 }: BlueprintImportCardProps) {
+  const { pathname, search } = useLocation()
+  const releasePath = useBaseUrl(
+    `/docs/blueprints/${category}/${id}/${library}/${release}`,
+  )
   const [downloadCount, setDownloadCount] = useState<number | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [versions, setVersions] = useState<string[]>([])
@@ -418,18 +368,16 @@ function BlueprintImportCard({
   >({})
   useEffect(() => {
     let isMounted = true
-    const urlVersion =
-      typeof window !== 'undefined'
-        ? new URL(window.location.href).searchParams.get('version')
-        : null
     const result = loadReleaseVersions(category, id, library, release)
     const entries = loadReleaseChangelogEntries(category, id, library, release)
     if (!isMounted) return
     if (result) {
-      const effectiveVersion =
-        urlVersion && result.versions.includes(urlVersion)
-          ? urlVersion
-          : result.latestVersion
+      const effectiveVersion = resolveReleaseVersion(
+        result,
+        pathname,
+        search,
+        releasePath,
+      )
       setVersions(result.versions)
       setSelectedVersion(effectiveVersion)
       setChangelogEntries(entries)
@@ -446,7 +394,7 @@ function BlueprintImportCard({
     return () => {
       isMounted = false
     }
-  }, [category, id, library, release])
+  }, [category, id, library, release, pathname, search, releasePath])
 
   useEffect(() => {
     setReleaseMetadata(loadReleaseMetadata(category, id, library, release))

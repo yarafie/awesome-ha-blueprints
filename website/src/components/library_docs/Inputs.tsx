@@ -16,10 +16,13 @@
  * ────────────────────────────────────────────────────────────────
  */
 import React, { useEffect, useState } from 'react'
+import { blueprintsContext } from '@src/utils/libraryContexts'
+import { useLocation } from '@docusaurus/router'
+import useBaseUrl from '@docusaurus/useBaseUrl'
 import {
-  blueprintsContext,
-  changelogsContext,
-} from '@src/utils/libraryContexts'
+  loadReleaseVersions,
+  resolveReleaseVersion,
+} from '@src/utils/blueprintVersion'
 import yaml from 'yaml'
 import Input, { BlueprintInput } from './Input'
 import InputSection from './InputSection'
@@ -45,72 +48,28 @@ interface BlueprintMetadata {
   }
 }
 
-interface ChangelogEntry {
-  date: string
-}
-
-/**
- * Read version from URL (?version=YYYY.MM.DD), if present and well-formed.
- */
-function getVersionFromUrl(): string | null {
-  if (typeof window === 'undefined') return null
-  try {
-    const url = new URL(window.location.href)
-    const v = url.searchParams.get('version')
-    if (!v) return null
-    if (!/^\d{4}\.\d{2}\.\d{2}$/.test(v)) return null
-    return v
-  } catch {
-    return null
-  }
-}
-
-/**
- * Load versions from release-level changelog.json
- *   <category>/<id>/<library>/<release>/changelog.json
- */
-function loadReleaseVersions(
-  category: string,
-  id: string,
-  library: string,
-  release: string,
-): string[] {
-  try {
-    const path = `./${category}/${id}/${library}/${release}/changelog.json`
-    const parsed = changelogsContext(path) as unknown as ChangelogEntry[]
-    if (!parsed || parsed.length === 0) return []
-    return parsed.map((entry) => entry.date).sort((a, b) => b.localeCompare(a))
-  } catch {
-    return []
-  }
-}
-
 const Inputs: React.FC<InputsProps> = ({ category, id, library, release }) => {
+  const { pathname, search } = useLocation()
+  const releasePath = useBaseUrl(
+    `/docs/blueprints/${category}/${id}/${library}/${release}`,
+  )
   const [inputs, setInputs] = useState<
     Record<string, BlueprintInput | InputSectionType>
   >({})
 
   useEffect(() => {
     try {
-      const availableVersions = loadReleaseVersions(
-        category,
-        id,
-        library,
-        release,
-      )
-      if (availableVersions.length === 0) {
+      const result = loadReleaseVersions(category, id, library, release)
+      if (!result) {
         setInputs({})
         return
       }
-
-      const urlVersion = getVersionFromUrl()
-      const resolvedVersion =
-        urlVersion && availableVersions.includes(urlVersion)
-          ? urlVersion
-          : availableVersions[0]
-
-      // LOCK: URL-version reactive dependency
-      void resolvedVersion
+      const resolvedVersion = resolveReleaseVersion(
+        result,
+        pathname,
+        search,
+        releasePath,
+      )
 
       const yamlPath = `./${category}/${id}/${library}/${release}/${resolvedVersion}/${id}.yaml`
       const fileContent = blueprintsContext(yamlPath)
@@ -127,7 +86,7 @@ const Inputs: React.FC<InputsProps> = ({ category, id, library, release }) => {
       console.error('Error fetching blueprint inputs:', error)
       setInputs({})
     }
-  }, [category, id, library, release, getVersionFromUrl()])
+  }, [category, id, library, release, pathname, search, releasePath])
 
   return (
     <div className='blueprint-inputs'>
